@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+ai-service/.venv/
+
+# Secrets – never commit real environment files
+.env
+.env.*
+!.env.example
+
+# Local data (embedded dev MongoDB, demo account list, uploaded résumés)
+server/.data/
+server/uploads/
+
+# Build output & caches
+client/dist/
+__pycache__/
+*.pyc
+.pytest_cache/
+coverage/
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/

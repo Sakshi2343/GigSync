@@ -1,0 +1,24 @@
+{
+  "name": "gigsync",
+  "private": true,
+  "version": "1.0.0",
+  "description": "GigSync – AI-based part-time job and shift recommendation platform for students",
+  "scripts": {
+    "setup": "npm install && npm --prefix server install && npm --prefix client install && npm run setup:ai",
+    "setup:ai": "cd ai-service && python3 -m venv .venv && .venv/bin/pip install -r requirements.txt",
+    "dev": "concurrently -k -n api,ai,web -c blue,magenta,green \"npm:dev:server\" \"npm:dev:ai\" \"npm:dev:client\"",
+    "dev:server": "npm --prefix server run dev",
+    "dev:client": "npm --prefix client run dev",
+    "dev:ai": "cd ai-service && .venv/bin/uvicorn main:app --host 127.0.0.1 --port 8000 --reload",
+    "seed": "npm --prefix server run seed",
+    "build": "npm --prefix client run build",
+    "test": "npm run test:server && npm run test:ai && npm run test:client",
+    "test:server": "npm --prefix server test",
+    "test:ai": "cd ai-service && .venv/bin/python -m pytest -q",
+    "test:client": "npm --prefix client test",
+    "smoke": "node scripts/smoke-test.mjs"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0"
+  }
+}

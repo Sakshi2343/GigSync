@@ -1,0 +1,84 @@
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/plus-jakarta-sans';
+@import 'tailwindcss';
+
+/*
+ * GigSync design tokens.
+ * Primary #424769 (brand-700), Secondary #676F9D (brand-500), Dark #2D3250 (brand-900),
+ * Accent #F9B17A (accent-400), Background #F7F8FC (surface).
+ */
+@theme {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Plus Jakarta Sans Variable', 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+
+  --color-brand-50: #f1f2f8;
+  --color-brand-100: #e3e5f0;
+  --color-brand-200: #c8cbe0;
+  --color-brand-300: #a3a8ca;
+  --color-brand-400: #8188b4;
+  --color-brand-500: #676f9d;
+  --color-brand-600: #535a87;
+  --color-brand-700: #424769;
+  --color-brand-800: #363a57;
+  --color-brand-900: #2d3250;
+  --color-brand-950: #1e2138;
+
+  --color-accent-50: #fff7f0;
+  --color-accent-100: #feebdb;
+  --color-accent-200: #fdd5b5;
+  --color-accent-300: #fbc193;
+  --color-accent-400: #f9b17a;
+  --color-accent-500: #f49a57;
+  --color-accent-600: #e27d36;
+  --color-accent-700: #bc6024;
+
+  --color-surface: #f7f8fc;
+
+  /* Calendar / event identity colours (validated for colour-blind separation) */
+  --color-event-class: #257de0;
+  --color-event-shift: #f47230;
+  --color-event-exam: #00b894;
+
+  --shadow-card: 0 1px 2px rgb(45 50 80 / 0.04), 0 4px 16px -4px rgb(45 50 80 / 0.08);
+  --shadow-pop: 0 12px 40px -12px rgb(45 50 80 / 0.25);
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-surface text-slate-800 font-sans;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display text-brand-900 tracking-tight;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-accent-500;
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+  .hatch {
+    background-image: repeating-linear-gradient(45deg, rgb(100 116 139 / 0.18) 0 2px, transparent 2px 7px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
